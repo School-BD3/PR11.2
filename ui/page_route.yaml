@@ -1,0 +1,206 @@
+config:
+  label: Маршрут
+  icon: f7:tram_fill
+  sidebar: true
+  order: 2
+blocks:
+  - component: oh-block
+    config:
+      title: Журнал алертів диспетчера
+    slots:
+      default:
+        - component: oh-grid-row
+          config: {}
+          slots:
+            default:
+              - component: oh-grid-col
+                config:
+                  width: "100"
+                  medium: "50"
+                slots:
+                  default:
+                    - component: oh-label-card
+                      config:
+                        title: Контроль інтервалу руху (> 15 хв)
+                        item: Alert_Headway
+                        icon: f7:exclamationmark_triangle_fill
+                        iconColor: orange
+                        background: "=items.Alert_Headway.state.startsWith('УВАГА') ? 'rgba(255, 59, 48, 0.15)' : 'rgba(52, 199, 89, 0.12)'"
+              - component: oh-grid-col
+                config:
+                  width: "100"
+                  medium: "50"
+                slots:
+                  default:
+                    - component: oh-label-card
+                      config:
+                        title: Статус зв'язку та таймаут (> 60 с)
+                        item: Alert_Connection
+                        icon: f7:antenna_radiowaves_left_right
+                        iconColor: red
+                        background: "=(items.Alert_Connection.state.startsWith('КРИТИЧНО') || items.Alert_Connection.state.startsWith('АЛЕРТ')) ? 'rgba(255, 59, 48, 0.18)' : 'rgba(52, 199, 89, 0.12)'"
+
+  - component: oh-block
+    config:
+      title: Табло зупинок маршруту R-45
+    slots:
+      default:
+        - component: oh-grid-row
+          config: {}
+          slots:
+            default:
+              - component: oh-grid-col
+                config:
+                  width: "100"
+                  medium: "50"
+                slots:
+                  default:
+                    - component: oh-label-card
+                      config:
+                        title: "Зупинка: ст. м. Лівобережна"
+                        item: StopBoard_Livoberezhna
+                        icon: f7:clock_fill
+                        iconColor: blue
+              - component: oh-grid-col
+                config:
+                  width: "100"
+                  medium: "50"
+                slots:
+                  default:
+                    - component: oh-label-card
+                      config:
+                        title: "Зупинка: пр. Соборності"
+                        item: StopBoard_Sobornosti
+                        icon: f7:clock_fill
+                        iconColor: blue
+
+  - component: oh-block
+    config:
+      title: Список автобусів на лінії (швидкість, двері, зв'язок)
+    slots:
+      default:
+        - component: oh-grid-row
+          config: {}
+          slots:
+            default:
+              - component: oh-grid-col
+                config:
+                  width: "100"
+                slots:
+                  default:
+                    - component: oh-list-card
+                      config:
+                        title: Стан рухомого складу R-45
+                      slots:
+                        default:
+                          - component: oh-label-item
+                            config:
+                              title: BUS-101 — Швидкість
+                              item: Bus101_Speed
+                              icon: f7:speedometer
+                          - component: oh-label-item
+                            config:
+                              title: BUS-101 — Двері
+                              item: Bus101_Doors
+                              icon: f7:arrow_left_right_square
+                          - component: oh-label-item
+                            config:
+                              title: BUS-101 — Статус зв'язку
+                              item: Bus101_Status
+                              icon: f7:wifi
+                          - component: oh-label-item
+                            config:
+                              title: BUS-102 — Швидкість
+                              item: Bus102_Speed
+                              icon: f7:speedometer
+                          - component: oh-label-item
+                            config:
+                              title: BUS-102 — Двері
+                              item: Bus102_Doors
+                              icon: f7:arrow_left_right_square
+                          - component: oh-label-item
+                            config:
+                              title: BUS-102 — Статус зв'язку
+                              item: Bus102_Status
+                              icon: f7:wifi
+                          - component: oh-label-item
+                            config:
+                              title: BUS-103 — Швидкість
+                              item: Bus103_Speed
+                              icon: f7:speedometer
+                          - component: oh-label-item
+                            config:
+                              title: BUS-103 — Двері
+                              item: Bus103_Doors
+                              icon: f7:arrow_left_right_square
+                          - component: oh-label-item
+                            config:
+                              title: BUS-103 — Статус зв'язку
+                              item: Bus103_Status
+                              icon: f7:wifi
+
+  - component: oh-block
+    config:
+      title: Графік швидкості автобусів та інтервалу (Persistence rrd4j)
+    slots:
+      default:
+        - component: oh-grid-row
+          config: {}
+          slots:
+            default:
+              - component: oh-grid-col
+                config:
+                  width: "100"
+                slots:
+                  default:
+                    - component: oh-chart-card
+                      config:
+                        title: Динаміка швидкості автобусів (км/год)
+                        chartType: ""
+                        period: h
+                      slots:
+                        grid:
+                          - component: oh-chart-grid
+                            config: {}
+                        xAxis:
+                          - component: oh-time-axis
+                            config:
+                              gridIndex: 0
+                        yAxis:
+                          - component: oh-value-axis
+                            config:
+                              gridIndex: 0
+                              name: км/год
+                        series:
+                          - component: oh-time-series
+                            config:
+                              name: BUS-101
+                              gridIndex: 0
+                              xAxisIndex: 0
+                              yAxisIndex: 0
+                              type: line
+                              item: Bus101_Speed
+                          - component: oh-time-series
+                            config:
+                              name: BUS-102
+                              gridIndex: 0
+                              xAxisIndex: 0
+                              yAxisIndex: 0
+                              type: line
+                              item: Bus102_Speed
+                          - component: oh-time-series
+                            config:
+                              name: BUS-103
+                              gridIndex: 0
+                              xAxisIndex: 0
+                              yAxisIndex: 0
+                              type: line
+                              item: Bus103_Speed
+                        tooltip:
+                          - component: oh-chart-tooltip
+                            config:
+                              trigger: axis
+                        legend:
+                          - component: oh-chart-legend
+                            config:
+                              bottom: 3

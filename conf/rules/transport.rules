@@ -1,0 +1,194 @@
+// Правила диспетчерської громадського транспорту (Варіант 1)
+// Використано 3 різні типи тригерів:
+// 1) Member of gBusLocations received update — оновлення табло зупинок і розрахунок інтервалу між автобусами
+// 2) Member of gBusStatuses changed — миттєва реакція на зміну статусу online/offline (MQTT Last Will)
+// 3) Time cron "0/15 * * * * ?" — періодична перевірка застарілих даних (> 60 с без телеметрії)
+
+var java.time.Instant lastSeen101 = null
+var java.time.Instant lastSeen102 = null
+var java.time.Instant lastSeen103 = null
+
+rule "1. Оновлення табло зупинок та контроль інтервалу руху"
+when
+    Member of gBusLocations received update
+then
+    val now = java.time.Instant::now()
+    if (triggeringItem.name == "Bus101_Location") {
+        lastSeen101 = now
+    } else if (triggeringItem.name == "Bus102_Location") {
+        lastSeen102 = now
+    } else if (triggeringItem.name == "Bus103_Location") {
+        lastSeen103 = now
+    }
+
+    // Координати зупинок маршруту R-45
+    val stop1 = new PointType("50.4517,30.5982") // ст. м. Лівобережна
+    val stop2 = new PointType("50.4548,30.6065") // пр. Соборності
+
+    // Визначення найближчих автобусів і розрахунок ETA для табло 2+ зупинок
+    var double minDist1 = 999999.0
+    var String bestBus1 = "—"
+    var double bestSpeed1 = 30.0
+
+    var double minDist2 = 999999.0
+    var String bestBus2 = "—"
+    var double bestSpeed2 = 30.0
+
+    val buses = newArrayList("BUS-101", "BUS-102", "BUS-103")
+    val locs = newArrayList(Bus101_Location, Bus102_Location, Bus103_Location)
+    val speeds = newArrayList(Bus101_Speed, Bus102_Speed, Bus103_Speed)
+    val statuses = newArrayList(Bus101_Status, Bus102_Status, Bus103_Status)
+
+    for (var i = 0; i < 3; i++) {
+        val locItem = locs.get(i)
+        val stItem = statuses.get(i)
+        val spItem = speeds.get(i)
+        val isOnline = (stItem.state === null || stItem.state.toString != "offline")
+
+        if (isOnline && locItem.state instanceof PointType) {
+            val pt = locItem.state as PointType
+            val sp = if (spItem.state instanceof Number && (spItem.state as Number).doubleValue > 12.0) (spItem.state as Number).doubleValue else 28.0
+
+            val d1 = pt.distanceFrom(stop1).doubleValue
+            if (d1 < minDist1) {
+                minDist1 = d1
+                bestBus1 = buses.get(i)
+                bestSpeed1 = sp
+            }
+
+            val d2 = pt.distanceFrom(stop2).doubleValue
+            if (d2 < minDist2) {
+                minDist2 = d2
+                bestBus2 = buses.get(i)
+                bestSpeed2 = sp
+            }
+        }
+    }
+
+    if (bestBus1 != "—") {
+        val eta1 = Math::max(1, Math::round((minDist1 / (bestSpeed1 / 3.6)) / 60.0).intValue)
+        StopBoard_Livoberezhna.postUpdate(bestBus1 + " прибуває через ~" + eta1 + " хв (" + Math::round(minDist1).intValue + " м)")
+    } else {
+        StopBoard_Livoberezhna.postUpdate("Немає активних рейсів на лінії")
+    }
+
+    if (bestBus2 != "—") {
+        val eta2 = Math::max(1, Math::round((minDist2 / (bestSpeed2 / 3.6)) / 60.0).intValue)
+        StopBoard_Sobornosti.postUpdate(bestBus2 + " прибуває через ~" + eta2 + " хв (" + Math::round(minDist2).intValue + " м)")
+    } else {
+        StopBoard_Sobornosti.postUpdate("Немає активних рейсів на лінії")
+    }
+
+    // Розрахунок максимального часового розриву (інтервалу) між активними автобусами
+    // Якщо один автобус випав (offline або завис), розрив на маршруті зростає > 15 хв
+    var int activeCount = 0
+    val activePts = newArrayList()
+    for (var i = 0; i < 3; i++) {
+        val locItem = locs.get(i)
+        val stItem = statuses.get(i)
+        val busName = buses.get(i)
+        var boolean fresh = true
+        if (busName == "BUS-101" && lastSeen101 !== null && java.time.Duration::between(lastSeen101, now).seconds > 60) fresh = false
+        if (busName == "BUS-102" && lastSeen102 !== null && java.time.Duration::between(lastSeen102, now).seconds > 60) fresh = false
+        if (busName == "BUS-103" && lastSeen103 !== null && java.time.Duration::between(lastSeen103, now).seconds > 60) fresh = false
+
+        if ((stItem.state === null || stItem.state.toString != "offline") && fresh && locItem.state instanceof PointType) {
+            activeCount = activeCount + 1
+            activePts.add(locItem.state as PointType)
+        }
+    }
+
+    var double gapMinutes = 0.0
+    if (activeCount >= 3) {
+        // Оцінка максимального інтервалу за відстанню між автобусами на колі ~5.2 км при середній швидкості 25 км/год
+        val p1 = activePts.get(0) as PointType
+        val p2 = activePts.get(1) as PointType
+        val p3 = activePts.get(2) as PointType
+        val d12 = p1.distanceFrom(p2).doubleValue
+        val d23 = p2.distanceFrom(p3).doubleValue
+        val d31 = p3.distanceFrom(p1).doubleValue
+        val maxDist = Math::max(d12, Math::max(d23, d31))
+        gapMinutes = Math::round((maxDist / (25.0 / 3.6)) / 60.0 * 10.0) / 10.0
+    } else if (activeCount == 2) {
+        // Втрата 1 із 3 машин збільшує інтервал руху понад 15 хв
+        gapMinutes = 18.5
+    } else if (activeCount == 1) {
+        gapMinutes = 32.0
+    } else {
+        gapMinutes = 60.0
+    }
+
+    MaxBusGapMinutes.postUpdate(gapMinutes)
+
+    if (gapMinutes > 15.0) {
+        val msg = "УВАГА! Порушення інтервалу руху на маршруті R-45: " + gapMinutes + " хв (> 15 хв), активних машин: " + activeCount + "/3"
+        if (Alert_Headway.state === null || Alert_Headway.state.toString != msg) {
+            Alert_Headway.postUpdate(msg)
+            logWarn("TransportDispatch", msg)
+        }
+    } else {
+        val okMsg = "НОРМА: Інтервал руху в межах норми (" + gapMinutes + " хв <= 15 хв)"
+        if (Alert_Headway.state === null || Alert_Headway.state.toString != okMsg) {
+            Alert_Headway.postUpdate(okMsg)
+        }
+    }
+end
+
+rule "2. Контроль статусу зв'язку автобусів (MQTT LWT offline/online)"
+when
+    Member of gBusStatuses changed
+then
+    val busLabel = triggeringItem.name.replace("_Status", "")
+    val newState = triggeringItem.state.toString
+    if (newState == "offline") {
+        val alertMsg = "КРИТИЧНО: Втрата зв'язку з " + busLabel + " (MQTT Last Will: offline)"
+        Alert_Connection.postUpdate(alertMsg)
+        logError("TransportDispatch", alertMsg)
+    } else if (newState == "online") {
+        // Перевіряємо, чи залишилися інші offline-автобуси
+        val anyOffline = gBusStatuses.members.exists[s | s.state !== null && s.state.toString == "offline"]
+        if (!anyOffline) {
+            Alert_Connection.postUpdate("ОК: Усі автобуси на зв'язку (online)")
+            logInfo("TransportDispatch", "Зв'язок відновлено: " + busLabel + " знову online")
+        }
+    }
+end
+
+rule "3. Періодична перевірка таймауту телеметрії (> 60 секунд без даних)"
+when
+    Time cron "0/15 * * * * ?"
+then
+    val now = java.time.Instant::now()
+    val staleList = newArrayList()
+
+    if (lastSeen101 !== null && java.time.Duration::between(lastSeen101, now).seconds > 60) {
+        staleList.add("BUS-101 (" + java.time.Duration::between(lastSeen101, now).seconds + " с)")
+    }
+    if (lastSeen102 !== null && java.time.Duration::between(lastSeen102, now).seconds > 60) {
+        staleList.add("BUS-102 (" + java.time.Duration::between(lastSeen102, now).seconds + " с)")
+    }
+    if (lastSeen103 !== null && java.time.Duration::between(lastSeen103, now).seconds > 60) {
+        staleList.add("BUS-103 (" + java.time.Duration::between(lastSeen103, now).seconds + " с)")
+    }
+
+    val offlineBuses = gBusStatuses.members.filter[s | s.state !== null && s.state.toString == "offline"].map[name.replace("_Status", "")]
+
+    if (!staleList.isEmpty || !offlineBuses.isEmpty) {
+        val parts = newArrayList()
+        if (!offlineBuses.isEmpty) {
+            parts.add("offline: " + offlineBuses.join(", "))
+        }
+        if (!staleList.isEmpty) {
+            parts.add("немає даних > 60 с: " + staleList.join(", "))
+        }
+        val msg = "АЛЕРТ ЗВ'ЯЗКУ: " + parts.join(" | ")
+        Alert_Connection.postUpdate(msg)
+        MaxBusGapMinutes.postUpdate(18.5)
+        Alert_Headway.postUpdate("УВАГА! Порушення інтервалу через втрату зв'язку: 18.5 хв (> 15 хв)")
+        logWarn("TransportDispatch", msg)
+    } else {
+        if (Alert_Connection.state !== null && Alert_Connection.state.toString.startsWith("АЛЕРТ ЗВ'ЯЗКУ")) {
+            Alert_Connection.postUpdate("ОК: Усі автобуси передають дані вчасно")
+        }
+    }
+end

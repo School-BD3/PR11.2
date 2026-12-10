@@ -1,0 +1,43 @@
+component: oh-map-page
+config:
+  label: Карта
+  zoom: 14
+  center: 50.4552,30.6105
+  tileLayerProvider: OpenStreetMap.Mapnik
+markers:
+  - component: oh-map-marker
+    config:
+      item: Bus101_Location
+      label: BUS-101 (Маршрут R-45)
+      icon: f7:bus
+      color: blue
+  - component: oh-map-marker
+    config:
+      item: Bus102_Location
+      label: BUS-102 (Маршрут R-45)
+      icon: f7:bus
+      color: green
+  - component: oh-map-marker
+    config:
+      item: Bus103_Location
+      label: BUS-103 (Маршрут R-45)
+      icon: f7:bus
+      color: orange
+  - component: oh-map-marker
+    config:
+      item: StopLivoberezhna
+      label: "Зупинка: ст. м. Лівобережна"
+      icon: f7:placemark
+      color: red
+  - component: oh-map-marker
+    config:
+      item: StopSobornosti
+      label: "Зупинка: пр. Соборності"
+      icon: f7:placemark
+      color: red
+  - component: oh-map-marker
+    config:
+      item: StopDarnytska
+      label: "Зупинка: Дарницька площа"
+      icon: f7:placemark
+      color: red
