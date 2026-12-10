@@ -1,0 +1,26 @@
+{
+  "Daniil": {
+    "class": "org.openhab.core.auth.ManagedUser",
+    "value": {
+      "name": "Daniil",
+      "passwordHash": "oW1wjgs5r+QQTlRjXYmMWvvS7xkZbLYqSxRcnREt6nyvqAEw5M+Qf5Azdkuxk+aBviTcoTQqDSd59//MmhTvWw\u003d\u003d",
+      "passwordSalt": "pljgm9ec83v/78GBIyDKeUJ5gmaEQG66iIAjnje2wC10WwA1AhgEF6AQH9ROcuSdFBlsMiAM5VQFX5Sbt3OV0w\u003d\u003d",
+      "roles": [
+        "administrator"
+      ],
+      "sessions": [
+        {
+          "sessionId": "ff633b46-e194-4799-bc3b-30abcf054620",
+          "refreshToken": "96873c57b2684e0694925b6a05aa8858",
+          "createdTime": "Dec 10, 2026, 4:29:27 PM",
+          "lastRefreshTime": "Dec 10, 2026, 5:12:31 PM",
+          "clientId": "http://localhost:8080",
+          "redirectUri": "http://localhost:8080",
+          "scope": "admin",
+          "sessionCookie": true
+        }
+      ],
+      "apiTokens": []
+    }
+  }
+}

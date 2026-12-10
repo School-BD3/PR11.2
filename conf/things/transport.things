@@ -1,0 +1,77 @@
+Bridge mqtt:broker:mosquitto "Eclipse Mosquitto Broker" [
+    host="mosquitto",
+    port=1883,
+    clientID="openhab-transport-bridge"
+] {
+    Thing topic bus101 "Автобус BUS-101" @ "RouteR45" {
+        Channels:
+            Type location : location "Координати" [
+                stateTopic="transport/buses/BUS-101/telemetry",
+                transformationPattern="JS:toLocation.js"
+            ]
+            Type number : speed "Швидкість (км/год)" [
+                stateTopic="transport/buses/BUS-101/telemetry",
+                transformationPattern="JSONPATH:$.speedKmh"
+            ]
+            Type string : doors "Стан дверей" [
+                stateTopic="transport/buses/BUS-101/telemetry",
+                transformationPattern="JSONPATH:$.doorsState"
+            ]
+            Type string : status "Статус зв'язку" [
+                stateTopic="transport/buses/BUS-101/status",
+                transformationPattern="JSONPATH:$.status"
+            ]
+            Type string : arrivalBoard "Табло зупинок" [
+                stateTopic="transport/buses/BUS-101/telemetry",
+                transformationPattern="JSONPATH:$.arrivalBoard"
+            ]
+    }
+
+    Thing topic bus102 "Автобус BUS-102" @ "RouteR45" {
+        Channels:
+            Type location : location "Координати" [
+                stateTopic="transport/buses/BUS-102/telemetry",
+                transformationPattern="JS:toLocation.js"
+            ]
+            Type number : speed "Швидкість (км/год)" [
+                stateTopic="transport/buses/BUS-102/telemetry",
+                transformationPattern="JSONPATH:$.speedKmh"
+            ]
+            Type string : doors "Стан дверей" [
+                stateTopic="transport/buses/BUS-102/telemetry",
+                transformationPattern="JSONPATH:$.doorsState"
+            ]
+            Type string : status "Статус зв'язку" [
+                stateTopic="transport/buses/BUS-102/status",
+                transformationPattern="JSONPATH:$.status"
+            ]
+            Type string : arrivalBoard "Табло зупинок" [
+                stateTopic="transport/buses/BUS-102/telemetry",
+                transformationPattern="JSONPATH:$.arrivalBoard"
+            ]
+    }
+
+    Thing topic bus103 "Автобус BUS-103" @ "RouteR45" {
+        Channels:
+            Type location : location "Координати" [
+                stateTopic="transport/buses/BUS-103/telemetry",
+                transformationPattern="JS:toLocation.js"
+            ]
+            Type number : speed "Швидкість (км/год)" [
+                stateTopic="transport/buses/BUS-103/telemetry",
+                transformationPattern="JSONPATH:$.speedKmh"
+            ]
+            Type string : doors "Стан дверей" [
+                stateTopic="transport/buses/BUS-103/telemetry",
+                transformationPattern="JSONPATH:$.doorsState"
+            ]
+            Type string : status "Статус зв'язку" [
+                stateTopic="transport/buses/BUS-103/status",
+                transformationPattern="JSONPATH:$.status"
+            ]
+            Type string : arrivalBoard "Табло зупинок" [
+                stateTopic="transport/buses/BUS-103/telemetry",
+                transformationPattern="JSONPATH:$.arrivalBoard"
+            ]
+    }
+}

@@ -1,0 +1,75 @@
+// Semantic Model: Locations
+Location RouteR45 "Маршрут R-45" <motion> (gLocations) ["Location"]
+Location StopLivoberezhna "Зупинка: ст. м. Лівобережна" <pin> (RouteR45) ["Location"] {
+    ga="Location"
+}
+Location StopSobornosti "Зупинка: пр. Соборності" <pin> (RouteR45) ["Location"]
+Location StopDarnytska "Зупинка: Дарницька площа" <pin> (RouteR45) ["Location"]
+
+// Groups
+Group:Number:AVG gBusSpeeds "Середня швидкість автобусів (км/год)" <speed> ["Measurement", "Speed"]
+Group:String gBusStatuses "Статуси автобусів" <network> ["Status"]
+Group:String gBusDoors "Стан дверей автобусів" <door> ["Status"]
+Group:Location gBusLocations "Позиції автобусів" <location> ["Location"]
+Group:String gArrivalBoards "Табло прогнозу прибуття" <text> ["Info"]
+
+// Semantic Model: Equipment & Points — BUS-101
+Group Bus101 "Автобус BUS-101" <bus> (RouteR45) ["Vehicle"]
+Location Bus101_Location "Координати BUS-101" <location> (Bus101, gBusLocations) ["Location"] {
+    channel="mqtt:topic:mosquitto:bus101:location"
+}
+Number Bus101_Speed "Швидкість BUS-101 [%.1f km/h]" <speed> (Bus101, gBusSpeeds) ["Measurement", "Speed"] {
+    channel="mqtt:topic:mosquitto:bus101:speed"
+}
+String Bus101_Doors "Двері BUS-101 [%s]" <door> (Bus101, gBusDoors) ["Status"] {
+    channel="mqtt:topic:mosquitto:bus101:doors"
+}
+String Bus101_Status "Зв'язок BUS-101 [%s]" <network> (Bus101, gBusStatuses) ["Status"] {
+    channel="mqtt:topic:mosquitto:bus101:status"
+}
+String Bus101_ArrivalBoard "Табло BUS-101 [%s]" <text> (Bus101, gArrivalBoards) ["Info"] {
+    channel="mqtt:topic:mosquitto:bus101:arrivalBoard"
+}
+
+// Semantic Model: Equipment & Points — BUS-102
+Group Bus102 "Автобус BUS-102" <bus> (RouteR45) ["Vehicle"]
+Location Bus102_Location "Координати BUS-102" <location> (Bus102, gBusLocations) ["Location"] {
+    channel="mqtt:topic:mosquitto:bus102:location"
+}
+Number Bus102_Speed "Швидкість BUS-102 [%.1f km/h]" <speed> (Bus102, gBusSpeeds) ["Measurement", "Speed"] {
+    channel="mqtt:topic:mosquitto:bus102:speed"
+}
+String Bus102_Doors "Двері BUS-102 [%s]" <door> (Bus102, gBusDoors) ["Status"] {
+    channel="mqtt:topic:mosquitto:bus102:doors"
+}
+String Bus102_Status "Зв'язок BUS-102 [%s]" <network> (Bus102, gBusStatuses) ["Status"] {
+    channel="mqtt:topic:mosquitto:bus102:status"
+}
+String Bus102_ArrivalBoard "Табло BUS-102 [%s]" <text> (Bus102, gArrivalBoards) ["Info"] {
+    channel="mqtt:topic:mosquitto:bus102:arrivalBoard"
+}
+
+// Semantic Model: Equipment & Points — BUS-103
+Group Bus103 "Автобус BUS-103" <bus> (RouteR45) ["Vehicle"]
+Location Bus103_Location "Координати BUS-103" <location> (Bus103, gBusLocations) ["Location"] {
+    channel="mqtt:topic:mosquitto:bus103:location"
+}
+Number Bus103_Speed "Швидкість BUS-103 [%.1f km/h]" <speed> (Bus103, gBusSpeeds) ["Measurement", "Speed"] {
+    channel="mqtt:topic:mosquitto:bus103:speed"
+}
+String Bus103_Doors "Двері BUS-103 [%s]" <door> (Bus103, gBusDoors) ["Status"] {
+    channel="mqtt:topic:mosquitto:bus103:doors"
+}
+String Bus103_Status "Зв'язок BUS-103 [%s]" <network> (Bus103, gBusStatuses) ["Status"] {
+    channel="mqtt:topic:mosquitto:bus103:status"
+}
+String Bus103_ArrivalBoard "Табло BUS-103 [%s]" <text> (Bus103, gArrivalBoards) ["Info"] {
+    channel="mqtt:topic:mosquitto:bus103:arrivalBoard"
+}
+
+// Dispatch & Stop Boards / Alerts
+String StopBoard_Livoberezhna "Табло зупинки: ст. м. Лівобережна [%s]" <text> (StopLivoberezhna) ["Info"]
+String StopBoard_Sobornosti "Табло зупинки: пр. Соборності [%s]" <text> (StopSobornosti) ["Info"]
+String Alert_Headway "Алерт інтервалу руху [%s]" <alarm> (RouteR45) ["Alarm"]
+String Alert_Connection "Алерт втрати зв'язку [%s]" <alarm> (RouteR45) ["Alarm"]
+Number MaxBusGapMinutes "Макс. розрив між автобусами (хв) [%.1f]" <time> (RouteR45) ["Measurement"]

@@ -1,0 +1,9 @@
+Strategies {
+    everyMinute : "0 * * * * ?"
+    everyChange : ""
+    default = everyChange
+}
+
+Items {
+    Bus101_Speed, Bus102_Speed, Bus103_Speed, gBusSpeeds, MaxBusGapMinutes : strategy = everyMinute, everyChange, restoreOnStartup
+}
