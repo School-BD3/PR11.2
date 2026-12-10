@@ -1,0 +1,561 @@
+{
+  "overview": {
+    "class": "org.openhab.core.ui.components.RootUIComponent",
+    "value": {
+      "uid": "overview",
+      "tags": [],
+      "props": {
+        "parameters": [],
+        "parameterGroups": []
+      },
+      "timestamp": "Dec 10, 2026, 4:31:33 PM",
+      "component": "oh-layout-page",
+      "config": {
+        "label": "Overview"
+      },
+      "slots": {
+        "default": []
+      }
+    }
+  },
+  "page_4b405dbc5c": {
+    "class": "org.openhab.core.ui.components.RootUIComponent",
+    "value": {
+      "uid": "page_4b405dbc5c",
+      "tags": [],
+      "props": {
+        "parameters": [],
+        "parameterGroups": []
+      },
+      "timestamp": "Dec 10, 2026, 5:50:32 PM",
+      "component": "oh-map-page",
+      "config": {
+        "center": "50.4552,30.6105",
+        "label": "Карта",
+        "tileLayerProvider": "OpenStreetMap.Mapnik",
+        "zoom": 14.0
+      },
+      "slots": {
+        "default": [
+          {
+            "component": "oh-map-marker",
+            "config": {
+              "color": "blue",
+              "icon": "f7:bus",
+              "item": "Bus101_Location",
+              "label": "BUS-101 (Маршрут R-45)"
+            }
+          },
+          {
+            "component": "oh-map-marker",
+            "config": {
+              "color": "green",
+              "icon": "f7:bus",
+              "item": "Bus102_Location",
+              "label": "BUS-102 (Маршрут R-45)"
+            }
+          },
+          {
+            "component": "oh-map-marker",
+            "config": {
+              "color": "orange",
+              "icon": "f7:bus",
+              "item": "Bus103_Location",
+              "label": "BUS-103 (Маршрут R-45)"
+            }
+          },
+          {
+            "component": "oh-map-marker",
+            "config": {
+              "color": "red",
+              "icon": "f7:placemark",
+              "item": "StopLivoberezhna",
+              "label": "Зупинка: ст. м. Лівобережна"
+            }
+          },
+          {
+            "component": "oh-map-marker",
+            "config": {
+              "color": "red",
+              "icon": "f7:placemark",
+              "item": "StopSobornosti",
+              "label": "Зупинка: пр. Соборності"
+            }
+          },
+          {
+            "component": "oh-map-marker",
+            "config": {
+              "color": "red",
+              "icon": "f7:placemark",
+              "item": "StopDarnytska",
+              "label": "Зупинка: Дарницька площа"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "page_map": {
+    "class": "org.openhab.core.ui.components.RootUIComponent",
+    "value": {
+      "uid": "page_map",
+      "tags": [],
+      "props": {
+        "parameters": [],
+        "parameterGroups": []
+      },
+      "timestamp": "Dec 10, 2026, 5:35:15 PM",
+      "component": "oh-layout-page",
+      "config": {
+        "icon": "f7:map",
+        "label": "Карта",
+        "layoutType": "fixed",
+        "order": 1.0,
+        "sidebar": true
+      },
+      "slots": {
+        "canvas": [
+          {
+            "component": "oh-canvas-layer",
+            "config": {},
+            "slots": {
+              "default": [
+                {
+                  "component": "oh-map-page",
+                  "config": {
+                    "center": "50.4552,30.6105",
+                    "zoom": 14.0
+                  },
+                  "slots": {
+                    "default": [
+                      {
+                        "component": "oh-map-marker",
+                        "config": {
+                          "color": "blue",
+                          "icon": "f7:bus",
+                          "item": "Bus101_Location",
+                          "label": "BUS-101 (Маршрут R-45)"
+                        }
+                      },
+                      {
+                        "component": "oh-map-marker",
+                        "config": {
+                          "color": "green",
+                          "icon": "f7:bus",
+                          "item": "Bus102_Location",
+                          "label": "BUS-102 (Маршрут R-45)"
+                        }
+                      },
+                      {
+                        "component": "oh-map-marker",
+                        "config": {
+                          "color": "orange",
+                          "icon": "f7:bus",
+                          "item": "Bus103_Location",
+                          "label": "BUS-103 (Маршрут R-45)"
+                        }
+                      },
+                      {
+                        "component": "oh-map-marker",
+                        "config": {
+                          "color": "red",
+                          "icon": "f7:placemark",
+                          "label": "Зупинка: ст. м. Лівобережна",
+                          "position": "50.4517,30.5982"
+                        }
+                      },
+                      {
+                        "component": "oh-map-marker",
+                        "config": {
+                          "color": "red",
+                          "icon": "f7:placemark",
+                          "label": "Зупинка: пр. Соборності",
+                          "position": "50.4548,30.6065"
+                        }
+                      },
+                      {
+                        "component": "oh-map-marker",
+                        "config": {
+                          "color": "red",
+                          "icon": "f7:placemark",
+                          "label": "Зупинка: Дарницька площа",
+                          "position": "50.4588,30.6234"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "default": [],
+        "grid": [],
+        "masonry": []
+      }
+    }
+  },
+  "page_route": {
+    "class": "org.openhab.core.ui.components.RootUIComponent",
+    "value": {
+      "uid": "page_route",
+      "tags": [],
+      "props": {
+        "parameters": [],
+        "parameterGroups": []
+      },
+      "timestamp": "Dec 10, 2026, 5:36:13 PM",
+      "component": "oh-layout-page",
+      "config": {
+        "icon": "f7:tram_fill",
+        "label": "Маршрут",
+        "order": 2.0,
+        "sidebar": true
+      },
+      "slots": {
+        "default": [
+          {
+            "component": "oh-block",
+            "config": {
+              "title": "Журнал алертів диспетчера"
+            },
+            "slots": {
+              "default": [
+                {
+                  "component": "oh-grid-row",
+                  "config": {},
+                  "slots": {
+                    "default": [
+                      {
+                        "component": "oh-grid-col",
+                        "config": {
+                          "medium": "50",
+                          "width": "100"
+                        },
+                        "slots": {
+                          "default": [
+                            {
+                              "component": "oh-label-card",
+                              "config": {
+                                "background": "\u003ditems.Alert_Headway.state.startsWith(\u0027УВАГА\u0027) ? \u0027rgba(255, 59, 48, 0.15)\u0027 : \u0027rgba(52, 199, 89, 0.12)\u0027",
+                                "icon": "f7:exclamationmark_triangle_fill",
+                                "iconColor": "orange",
+                                "item": "Alert_Headway",
+                                "title": "Контроль інтервалу руху (\u003e 15 хв)"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "component": "oh-grid-col",
+                        "config": {
+                          "medium": "50",
+                          "width": "100"
+                        },
+                        "slots": {
+                          "default": [
+                            {
+                              "component": "oh-label-card",
+                              "config": {
+                                "background": "\u003d(items.Alert_Connection.state.startsWith(\u0027КРИТИЧНО\u0027) || items.Alert_Connection.state.startsWith(\u0027АЛЕРТ\u0027)) ? \u0027rgba(255, 59, 48, 0.18)\u0027 : \u0027rgba(52, 199, 89, 0.12)\u0027",
+                                "icon": "f7:antenna_radiowaves_left_right",
+                                "iconColor": "red",
+                                "item": "Alert_Connection",
+                                "title": "Статус зв\u0027язку та таймаут (\u003e 60 с)"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "oh-block",
+            "config": {
+              "title": "Табло зупинок маршруту R-45"
+            },
+            "slots": {
+              "default": [
+                {
+                  "component": "oh-grid-row",
+                  "config": {},
+                  "slots": {
+                    "default": [
+                      {
+                        "component": "oh-grid-col",
+                        "config": {
+                          "medium": "50",
+                          "width": "100"
+                        },
+                        "slots": {
+                          "default": [
+                            {
+                              "component": "oh-label-card",
+                              "config": {
+                                "icon": "f7:clock_fill",
+                                "iconColor": "blue",
+                                "item": "StopBoard_Livoberezhna",
+                                "title": "Зупинка: ст. м. Лівобережна"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "component": "oh-grid-col",
+                        "config": {
+                          "medium": "50",
+                          "width": "100"
+                        },
+                        "slots": {
+                          "default": [
+                            {
+                              "component": "oh-label-card",
+                              "config": {
+                                "icon": "f7:clock_fill",
+                                "iconColor": "blue",
+                                "item": "StopBoard_Sobornosti",
+                                "title": "Зупинка: пр. Соборності"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "oh-block",
+            "config": {
+              "title": "Список автобусів на лінії (швидкість, двері, зв\u0027язок)"
+            },
+            "slots": {
+              "default": [
+                {
+                  "component": "oh-grid-row",
+                  "config": {},
+                  "slots": {
+                    "default": [
+                      {
+                        "component": "oh-grid-col",
+                        "config": {
+                          "width": "100"
+                        },
+                        "slots": {
+                          "default": [
+                            {
+                              "component": "oh-list-card",
+                              "config": {
+                                "title": "Стан рухомого складу R-45"
+                              },
+                              "slots": {
+                                "default": [
+                                  {
+                                    "component": "oh-label-item",
+                                    "config": {
+                                      "icon": "f7:speedometer",
+                                      "item": "Bus101_Speed",
+                                      "title": "BUS-101 — Швидкість"
+                                    }
+                                  },
+                                  {
+                                    "component": "oh-label-item",
+                                    "config": {
+                                      "icon": "f7:arrow_left_right_square",
+                                      "item": "Bus101_Doors",
+                                      "title": "BUS-101 — Двері"
+                                    }
+                                  },
+                                  {
+                                    "component": "oh-label-item",
+                                    "config": {
+                                      "icon": "f7:wifi",
+                                      "item": "Bus101_Status",
+                                      "title": "BUS-101 — Статус зв\u0027язку"
+                                    }
+                                  },
+                                  {
+                                    "component": "oh-label-item",
+                                    "config": {
+                                      "icon": "f7:speedometer",
+                                      "item": "Bus102_Speed",
+                                      "title": "BUS-102 — Швидкість"
+                                    }
+                                  },
+                                  {
+                                    "component": "oh-label-item",
+                                    "config": {
+                                      "icon": "f7:arrow_left_right_square",
+                                      "item": "Bus102_Doors",
+                                      "title": "BUS-102 — Двері"
+                                    }
+                                  },
+                                  {
+                                    "component": "oh-label-item",
+                                    "config": {
+                                      "icon": "f7:wifi",
+                                      "item": "Bus102_Status",
+                                      "title": "BUS-102 — Статус зв\u0027язку"
+                                    }
+                                  },
+                                  {
+                                    "component": "oh-label-item",
+                                    "config": {
+                                      "icon": "f7:speedometer",
+                                      "item": "Bus103_Speed",
+                                      "title": "BUS-103 — Швидкість"
+                                    }
+                                  },
+                                  {
+                                    "component": "oh-label-item",
+                                    "config": {
+                                      "icon": "f7:arrow_left_right_square",
+                                      "item": "Bus103_Doors",
+                                      "title": "BUS-103 — Двері"
+                                    }
+                                  },
+                                  {
+                                    "component": "oh-label-item",
+                                    "config": {
+                                      "icon": "f7:wifi",
+                                      "item": "Bus103_Status",
+                                      "title": "BUS-103 — Статус зв\u0027язку"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "component": "oh-block",
+            "config": {
+              "title": "Графік швидкості автобусів та інтервалу (Persistence rrd4j)"
+            },
+            "slots": {
+              "default": [
+                {
+                  "component": "oh-grid-row",
+                  "config": {},
+                  "slots": {
+                    "default": [
+                      {
+                        "component": "oh-grid-col",
+                        "config": {
+                          "width": "100"
+                        },
+                        "slots": {
+                          "default": [
+                            {
+                              "component": "oh-chart-card",
+                              "config": {
+                                "chartType": "",
+                                "period": "h",
+                                "title": "Динаміка швидкості автобусів (км/год)"
+                              },
+                              "slots": {
+                                "grid": [
+                                  {
+                                    "component": "oh-chart-grid",
+                                    "config": {}
+                                  }
+                                ],
+                                "legend": [
+                                  {
+                                    "component": "oh-chart-legend",
+                                    "config": {
+                                      "bottom": 3.0
+                                    }
+                                  }
+                                ],
+                                "series": [
+                                  {
+                                    "component": "oh-time-series",
+                                    "config": {
+                                      "gridIndex": 0.0,
+                                      "item": "Bus101_Speed",
+                                      "name": "BUS-101",
+                                      "type": "line",
+                                      "xAxisIndex": 0.0,
+                                      "yAxisIndex": 0.0
+                                    }
+                                  },
+                                  {
+                                    "component": "oh-time-series",
+                                    "config": {
+                                      "gridIndex": 0.0,
+                                      "item": "Bus102_Speed",
+                                      "name": "BUS-102",
+                                      "type": "line",
+                                      "xAxisIndex": 0.0,
+                                      "yAxisIndex": 0.0
+                                    }
+                                  },
+                                  {
+                                    "component": "oh-time-series",
+                                    "config": {
+                                      "gridIndex": 0.0,
+                                      "item": "Bus103_Speed",
+                                      "name": "BUS-103",
+                                      "type": "line",
+                                      "xAxisIndex": 0.0,
+                                      "yAxisIndex": 0.0
+                                    }
+                                  }
+                                ],
+                                "tooltip": [
+                                  {
+                                    "component": "oh-chart-tooltip",
+                                    "config": {
+                                      "trigger": "axis"
+                                    }
+                                  }
+                                ],
+                                "xAxis": [
+                                  {
+                                    "component": "oh-time-axis",
+                                    "config": {
+                                      "gridIndex": 0.0
+                                    }
+                                  }
+                                ],
+                                "yAxis": [
+                                  {
+                                    "component": "oh-value-axis",
+                                    "config": {
+                                      "gridIndex": 0.0,
+                                      "name": "км/год"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
